@@ -4,6 +4,8 @@ import unicodedata
 
 URL_RE = re.compile(r"(?:https?://|www\.)\S+|\b(?:[\w-]+\.)+[a-zа-яё][\w-]{1,}(?:/\S*)?", re.I)
 PHONE_RE = re.compile(r"(?<!\w)(?:\+7|8)[\s(-]*\d{3}[\s)-]*\d{3}[\s-]*\d{2}[\s-]*\d{2}(?!\d)")
+# Dates and times: 12.05, 12.05.2026, 12/05/26, 15:30
+DATE_RE = re.compile(r"(?<![\w.:/-])\d{1,2}([.:/-])\d{2}(?:\1(?:\d{4}|\d{2}))?(?![\w:/-]|\.\d)")
 ZERO_WIDTH = dict.fromkeys(map(ord, "\u200b\u200c\u200d\u2060\ufeff\u00ad"))
 
 # Latin letters that look like Cyrillic ones (and back)
@@ -39,6 +41,7 @@ def normalize(text: str) -> str:
     t = unicodedata.normalize("NFKC", str(text)).translate(ZERO_WIDTH).lower()
     t = URL_RE.sub(" urltoken ", t)
     t = PHONE_RE.sub(" phonetoken ", t)
+    t = DATE_RE.sub(" ", t)      # only safe templates had dates, so the model took a date as a sign of safety
     t = SPACED_RE.sub(lambda m: re.sub(r"[ .\-_*]", "", m.group(0)), t)
     t = TOKEN_RE.sub(_fix_token, t)
     t = t.translate(KZ_FOLD)

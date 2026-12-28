@@ -11,6 +11,15 @@ def test_disguised_text_becomes_the_same():
     assert normalize("қауіпсіздік") == normalize("кауипсиздик")
 
 
+def test_dates_do_not_hide_a_scam():
+    scam = "Ваш счёт заблокирован, назовите код из СМС"
+    for date in ["12.05", "12.05.2026", "12/05/2026", "12-05", "15:30"]:
+        assert normalize(f"{scam} {date}") == normalize(scam), date
+    for kept in ["8 700 123 45 67", "50 000", "код 4821", "123-45-67"]:
+        assert "num" in normalize(kept) or "token" in normalize(kept), kept
+    assert SenimCheck().check(scam + " до 12.05")["level"] == "high"
+
+
 def test_links():
     assert check_link("https://kaspi.kz/pay")[0] == 0
     for bad in ["https://kaspi-bonus.top", "https://kaspi.kz.example.top", "http://kаspi.kz", "http://10.0.0.1/a",
