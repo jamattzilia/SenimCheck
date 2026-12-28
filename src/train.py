@@ -90,6 +90,8 @@ def scheme_model():
 
 
 def main():
+    for folder in ("models", "reports"):       # Git does not keep empty folders
+        (ROOT / folder).mkdir(exist_ok=True)
     df = build()
     if not external.available():
         sys.exit("The test messages are missing. Run: python -m src.external")
