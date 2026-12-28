@@ -1,0 +1,669 @@
+{
+  "dataset": {
+    "antifraud/ru/safe": 420,
+    "antifraud/ru/scam": 420,
+    "public/en/safe": 4501,
+    "public/en/scam": 599,
+    "synthetic/en/safe": 62,
+    "synthetic/en/scam": 123,
+    "synthetic/kk/safe": 475,
+    "synthetic/kk/scam": 443,
+    "synthetic/mixed/safe": 45,
+    "synthetic/mixed/scam": 60,
+    "synthetic/ru/safe": 476,
+    "synthetic/ru/scam": 443,
+    "telegram/ru/safe": 5000,
+    "telegram/ru/scam": 5000
+  },
+  "cv": {
+    "Naive Bayes, words": {
+      "en": {
+        "accuracy": 0.9708609271523179,
+        "balanced_accuracy": 0.9498973436220399,
+        "precision": 0.8727034120734908,
+        "recall": 0.9210526315789473,
+        "f1": 0.8962264150943396,
+        "false_alarm_rate": 0.021257944334867412,
+        "n": 5285
+      },
+      "ru": {
+        "accuracy": 0.8781284004352558,
+        "balanced_accuracy": 0.8797707570612896,
+        "precision": 0.8384458077709611,
+        "recall": 0.9255079006772009,
+        "f1": 0.8798283261802575,
+        "false_alarm_rate": 0.16596638655462184,
+        "n": 919
+      },
+      "kk": {
+        "accuracy": 0.818082788671024,
+        "balanced_accuracy": 0.8202566235000595,
+        "precision": 0.7727272727272727,
+        "recall": 0.8826185101580135,
+        "f1": 0.8240252897787145,
+        "false_alarm_rate": 0.24210526315789474,
+        "n": 918
+      },
+      "mixed": {
+        "accuracy": 0.9904761904761905,
+        "balanced_accuracy": 0.9888888888888889,
+        "precision": 0.9836065573770492,
+        "recall": 1.0,
+        "f1": 0.9917355371900827,
+        "false_alarm_rate": 0.022222222222222223,
+        "n": 105
+      }
+    },
+    "Logistic Regression, words": {
+      "en": {
+        "accuracy": 0.971996215704825,
+        "balanced_accuracy": 0.9464741996171785,
+        "precision": 0.8867924528301887,
+        "recall": 0.9113573407202216,
+        "f1": 0.8989071038251366,
+        "false_alarm_rate": 0.018408941485864562,
+        "n": 5285
+      },
+      "ru": {
+        "accuracy": 0.8476605005440696,
+        "balanced_accuracy": 0.8488722802890908,
+        "precision": 0.8162839248434238,
+        "recall": 0.8826185101580135,
+        "f1": 0.8481561822125814,
+        "false_alarm_rate": 0.18487394957983194,
+        "n": 919
+      },
+      "kk": {
+        "accuracy": 0.8289760348583878,
+        "balanced_accuracy": 0.829186170844719,
+        "precision": 0.8149779735682819,
+        "recall": 0.835214446952596,
+        "f1": 0.8249721293199554,
+        "false_alarm_rate": 0.17684210526315788,
+        "n": 918
+      },
+      "mixed": {
+        "accuracy": 0.9523809523809523,
+        "balanced_accuracy": 0.9444444444444444,
+        "precision": 0.9230769230769231,
+        "recall": 1.0,
+        "f1": 0.96,
+        "false_alarm_rate": 0.1111111111111111,
+        "n": 105
+      }
+    },
+    "Logistic Regression, characters": {
+      "en": {
+        "accuracy": 0.9837275307473983,
+        "balanced_accuracy": 0.9608462443003248,
+        "precision": 0.9504249291784702,
+        "recall": 0.9293628808864266,
+        "f1": 0.9397759103641457,
+        "false_alarm_rate": 0.007670392285776901,
+        "n": 5285
+      },
+      "ru": {
+        "accuracy": 0.8618063112078346,
+        "balanced_accuracy": 0.8627624864844358,
+        "precision": 0.8347457627118644,
+        "recall": 0.8893905191873589,
+        "f1": 0.8612021857923498,
+        "false_alarm_rate": 0.1638655462184874,
+        "n": 919
+      },
+      "kk": {
+        "accuracy": 0.7973856209150327,
+        "balanced_accuracy": 0.7987358916478555,
+        "precision": 0.7649484536082474,
+        "recall": 0.837471783295711,
+        "f1": 0.7995689655172413,
+        "false_alarm_rate": 0.24,
+        "n": 918
+      },
+      "mixed": {
+        "accuracy": 1.0,
+        "balanced_accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_alarm_rate": 0.0,
+        "n": 105
+      }
+    },
+    "SenimCheck": {
+      "en": {
+        "accuracy": 0.9818353831598865,
+        "balanced_accuracy": 0.9673287426323863,
+        "precision": 0.921832884097035,
+        "recall": 0.9473684210526315,
+        "f1": 0.9344262295081968,
+        "false_alarm_rate": 0.012710935787858865,
+        "n": 5285
+      },
+      "ru": {
+        "accuracy": 0.8846572361262242,
+        "balanced_accuracy": 0.8860732780696929,
+        "precision": 0.8488612836438924,
+        "recall": 0.9255079006772009,
+        "f1": 0.8855291576673866,
+        "false_alarm_rate": 0.15336134453781514,
+        "n": 919
+      },
+      "kk": {
+        "accuracy": 0.8681917211328976,
+        "balanced_accuracy": 0.8710348105025544,
+        "precision": 0.8084291187739464,
+        "recall": 0.9525959367945824,
+        "f1": 0.8746113989637305,
+        "false_alarm_rate": 0.21052631578947367,
+        "n": 918
+      },
+      "mixed": {
+        "accuracy": 0.9714285714285714,
+        "balanced_accuracy": 0.9666666666666667,
+        "precision": 0.9523809523809523,
+        "recall": 1.0,
+        "f1": 0.975609756097561,
+        "false_alarm_rate": 0.06666666666666667,
+        "n": 105
+      }
+    }
+  },
+  "test": {
+    "Naive Bayes, words": {
+      "all": {
+        "accuracy": 0.9,
+        "balanced_accuracy": 0.886039886039886,
+        "precision": 0.9259259259259259,
+        "recall": 0.9259259259259259,
+        "f1": 0.9259259259259259,
+        "false_alarm_rate": 0.15384615384615385,
+        "n": 200
+      },
+      "ru": {
+        "accuracy": 0.90625,
+        "balanced_accuracy": 0.8991331757289205,
+        "precision": 0.9259259259259259,
+        "recall": 0.9259259259259259,
+        "f1": 0.9259259259259259,
+        "false_alarm_rate": 0.1276595744680851,
+        "n": 128
+      },
+      "kk": {
+        "accuracy": 0.8888888888888888,
+        "balanced_accuracy": 0.8518518518518519,
+        "precision": 0.9259259259259259,
+        "recall": 0.9259259259259259,
+        "f1": 0.9259259259259259,
+        "false_alarm_rate": 0.2222222222222222,
+        "n": 72
+      },
+      "SaqBol": {
+        "accuracy": 0.8888888888888888,
+        "balanced_accuracy": 0.8888888888888888,
+        "precision": 0.8571428571428571,
+        "recall": 0.9333333333333333,
+        "f1": 0.8936170212765957,
+        "false_alarm_rate": 0.15555555555555556,
+        "n": 90
+      },
+      "ScamCheck KZ": {
+        "accuracy": 0.9090909090909091,
+        "balanced_accuracy": 0.8861111111111111,
+        "precision": 0.9651162790697675,
+        "recall": 0.9222222222222223,
+        "f1": 0.9431818181818182,
+        "false_alarm_rate": 0.15,
+        "n": 110
+      }
+    },
+    "Logistic Regression, words": {
+      "all": {
+        "accuracy": 0.935,
+        "balanced_accuracy": 0.9358974358974359,
+        "precision": 0.9692307692307692,
+        "recall": 0.9333333333333333,
+        "f1": 0.9509433962264151,
+        "false_alarm_rate": 0.06153846153846154,
+        "n": 200
+      },
+      "ru": {
+        "accuracy": 0.9453125,
+        "balanced_accuracy": 0.9433937483582874,
+        "precision": 0.9625,
+        "recall": 0.9506172839506173,
+        "f1": 0.9565217391304348,
+        "false_alarm_rate": 0.06382978723404255,
+        "n": 128
+      },
+      "kk": {
+        "accuracy": 0.9166666666666666,
+        "balanced_accuracy": 0.9259259259259259,
+        "precision": 0.98,
+        "recall": 0.9074074074074074,
+        "f1": 0.9423076923076923,
+        "false_alarm_rate": 0.05555555555555555,
+        "n": 72
+      },
+      "SaqBol": {
+        "accuracy": 0.9111111111111111,
+        "balanced_accuracy": 0.9111111111111111,
+        "precision": 0.9111111111111111,
+        "recall": 0.9111111111111111,
+        "f1": 0.9111111111111111,
+        "false_alarm_rate": 0.08888888888888889,
+        "n": 90
+      },
+      "ScamCheck KZ": {
+        "accuracy": 0.9545454545454546,
+        "balanced_accuracy": 0.9722222222222222,
+        "precision": 1.0,
+        "recall": 0.9444444444444444,
+        "f1": 0.9714285714285714,
+        "false_alarm_rate": 0.0,
+        "n": 110
+      }
+    },
+    "Logistic Regression, characters": {
+      "all": {
+        "accuracy": 0.905,
+        "balanced_accuracy": 0.9096866096866096,
+        "precision": 0.9603174603174603,
+        "recall": 0.8962962962962963,
+        "f1": 0.9272030651340997,
+        "false_alarm_rate": 0.07692307692307693,
+        "n": 200
+      },
+      "ru": {
+        "accuracy": 0.90625,
+        "balanced_accuracy": 0.9035986340950879,
+        "precision": 0.9367088607594937,
+        "recall": 0.9135802469135802,
+        "f1": 0.925,
+        "false_alarm_rate": 0.10638297872340426,
+        "n": 128
+      },
+      "kk": {
+        "accuracy": 0.9027777777777778,
+        "balanced_accuracy": 0.9351851851851851,
+        "precision": 1.0,
+        "recall": 0.8703703703703703,
+        "f1": 0.9306930693069307,
+        "false_alarm_rate": 0.0,
+        "n": 72
+      },
+      "SaqBol": {
+        "accuracy": 0.9111111111111111,
+        "balanced_accuracy": 0.9111111111111111,
+        "precision": 0.9111111111111111,
+        "recall": 0.9111111111111111,
+        "f1": 0.9111111111111111,
+        "false_alarm_rate": 0.08888888888888889,
+        "n": 90
+      },
+      "ScamCheck KZ": {
+        "accuracy": 0.9,
+        "balanced_accuracy": 0.9194444444444444,
+        "precision": 0.9876543209876543,
+        "recall": 0.8888888888888888,
+        "f1": 0.935672514619883,
+        "false_alarm_rate": 0.05,
+        "n": 110
+      }
+    },
+    "SenimCheck": {
+      "all": {
+        "accuracy": 0.925,
+        "balanced_accuracy": 0.9085470085470086,
+        "precision": 0.9347826086956522,
+        "recall": 0.9555555555555556,
+        "f1": 0.945054945054945,
+        "false_alarm_rate": 0.13846153846153847,
+        "n": 200
+      },
+      "ru": {
+        "accuracy": 0.921875,
+        "balanced_accuracy": 0.9070133963750985,
+        "precision": 0.9176470588235294,
+        "recall": 0.9629629629629629,
+        "f1": 0.9397590361445783,
+        "false_alarm_rate": 0.14893617021276595,
+        "n": 128
+      },
+      "kk": {
+        "accuracy": 0.9305555555555556,
+        "balanced_accuracy": 0.9166666666666666,
+        "precision": 0.9622641509433962,
+        "recall": 0.9444444444444444,
+        "f1": 0.9532710280373832,
+        "false_alarm_rate": 0.1111111111111111,
+        "n": 72
+      },
+      "SaqBol": {
+        "accuracy": 0.9,
+        "balanced_accuracy": 0.8999999999999999,
+        "precision": 0.8461538461538461,
+        "recall": 0.9777777777777777,
+        "f1": 0.9072164948453608,
+        "false_alarm_rate": 0.17777777777777778,
+        "n": 90
+      },
+      "ScamCheck KZ": {
+        "accuracy": 0.9454545454545454,
+        "balanced_accuracy": 0.9472222222222222,
+        "precision": 0.9883720930232558,
+        "recall": 0.9444444444444444,
+        "f1": 0.9659090909090909,
+        "false_alarm_rate": 0.05,
+        "n": 110
+      }
+    }
+  },
+  "telegram": {
+    "Naive Bayes, words": {
+      "accuracy": 0.8957142857142857,
+      "balanced_accuracy": 0.8957142857142857,
+      "precision": 0.8968481375358166,
+      "recall": 0.8942857142857142,
+      "f1": 0.8955650929899857,
+      "false_alarm_rate": 0.10285714285714286,
+      "n": 1400
+    },
+    "Logistic Regression, words": {
+      "accuracy": 0.8485714285714285,
+      "balanced_accuracy": 0.8485714285714285,
+      "precision": 0.9621212121212122,
+      "recall": 0.7257142857142858,
+      "f1": 0.8273615635179153,
+      "false_alarm_rate": 0.02857142857142857,
+      "n": 1400
+    },
+    "Logistic Regression, characters": {
+      "accuracy": 0.9135714285714286,
+      "balanced_accuracy": 0.9135714285714285,
+      "precision": 0.966183574879227,
+      "recall": 0.8571428571428571,
+      "f1": 0.9084027252081757,
+      "false_alarm_rate": 0.03,
+      "n": 1400
+    },
+    "SenimCheck": {
+      "accuracy": 0.9421428571428572,
+      "balanced_accuracy": 0.9421428571428572,
+      "precision": 0.9668174962292609,
+      "recall": 0.9157142857142857,
+      "f1": 0.9405722670579604,
+      "false_alarm_rate": 0.03142857142857143,
+      "n": 1400
+    }
+  },
+  "dev": {
+    "Naive Bayes, words": {
+      "accuracy": 0.8142857142857143,
+      "balanced_accuracy": 0.8142857142857143,
+      "precision": 0.782051282051282,
+      "recall": 0.8714285714285714,
+      "f1": 0.8243243243243243,
+      "false_alarm_rate": 0.24285714285714285,
+      "n": 140
+    },
+    "Logistic Regression, words": {
+      "accuracy": 0.7928571428571428,
+      "balanced_accuracy": 0.7928571428571429,
+      "precision": 0.7887323943661971,
+      "recall": 0.8,
+      "f1": 0.7943262411347518,
+      "false_alarm_rate": 0.21428571428571427,
+      "n": 140
+    },
+    "Logistic Regression, characters": {
+      "accuracy": 0.8357142857142857,
+      "balanced_accuracy": 0.8357142857142856,
+      "precision": 0.821917808219178,
+      "recall": 0.8571428571428571,
+      "f1": 0.8391608391608392,
+      "false_alarm_rate": 0.18571428571428572,
+      "n": 140
+    },
+    "SenimCheck": {
+      "accuracy": 0.85,
+      "balanced_accuracy": 0.85,
+      "precision": 0.8450704225352113,
+      "recall": 0.8571428571428571,
+      "f1": 0.851063829787234,
+      "false_alarm_rate": 0.15714285714285714,
+      "n": 140
+    }
+  },
+  "attacks": {
+    "Naive Bayes, words": {
+      "homoglyph": {
+        "accuracy": 0.86,
+        "balanced_accuracy": 0.8484330484330485,
+        "precision": 0.9083969465648855,
+        "recall": 0.8814814814814815,
+        "f1": 0.8947368421052632,
+        "false_alarm_rate": 0.18461538461538463,
+        "n": 200
+      },
+      "kz_letters": {
+        "accuracy": 0.86,
+        "balanced_accuracy": 0.8603988603988604,
+        "precision": 0.928,
+        "recall": 0.8592592592592593,
+        "f1": 0.8923076923076924,
+        "false_alarm_rate": 0.13846153846153847,
+        "n": 200
+      },
+      "latin": {
+        "accuracy": 0.64,
+        "balanced_accuracy": 0.6974358974358974,
+        "precision": 0.8888888888888888,
+        "recall": 0.5333333333333333,
+        "f1": 0.6666666666666666,
+        "false_alarm_rate": 0.13846153846153847,
+        "n": 200
+      },
+      "spacing": {
+        "accuracy": 0.905,
+        "balanced_accuracy": 0.8977207977207977,
+        "precision": 0.9393939393939394,
+        "recall": 0.9185185185185185,
+        "f1": 0.9288389513108615,
+        "false_alarm_rate": 0.12307692307692308,
+        "n": 200
+      },
+      "leet": {
+        "accuracy": 0.84,
+        "balanced_accuracy": 0.8376068376068376,
+        "precision": 0.912,
+        "recall": 0.8444444444444444,
+        "f1": 0.8769230769230769,
+        "false_alarm_rate": 0.16923076923076924,
+        "n": 200
+      },
+      "typos": {
+        "accuracy": 0.885,
+        "balanced_accuracy": 0.878917378917379,
+        "precision": 0.9307692307692308,
+        "recall": 0.8962962962962963,
+        "f1": 0.9132075471698113,
+        "false_alarm_rate": 0.13846153846153847,
+        "n": 200
+      }
+    },
+    "Logistic Regression, words": {
+      "homoglyph": {
+        "accuracy": 0.855,
+        "balanced_accuracy": 0.8606837606837607,
+        "precision": 0.9344262295081968,
+        "recall": 0.8444444444444444,
+        "f1": 0.8871595330739299,
+        "false_alarm_rate": 0.12307692307692308,
+        "n": 200
+      },
+      "kz_letters": {
+        "accuracy": 0.875,
+        "balanced_accuracy": 0.8914529914529914,
+        "precision": 0.9661016949152542,
+        "recall": 0.8444444444444444,
+        "f1": 0.9011857707509882,
+        "false_alarm_rate": 0.06153846153846154,
+        "n": 200
+      },
+      "latin": {
+        "accuracy": 0.6,
+        "balanced_accuracy": 0.6877492877492878,
+        "precision": 0.9365079365079365,
+        "recall": 0.43703703703703706,
+        "f1": 0.5959595959595959,
+        "false_alarm_rate": 0.06153846153846154,
+        "n": 200
+      },
+      "spacing": {
+        "accuracy": 0.895,
+        "balanced_accuracy": 0.9062678062678062,
+        "precision": 0.9672131147540983,
+        "recall": 0.8740740740740741,
+        "f1": 0.9182879377431906,
+        "false_alarm_rate": 0.06153846153846154,
+        "n": 200
+      },
+      "leet": {
+        "accuracy": 0.895,
+        "balanced_accuracy": 0.8982905982905982,
+        "precision": 0.9523809523809523,
+        "recall": 0.8888888888888888,
+        "f1": 0.9195402298850575,
+        "false_alarm_rate": 0.09230769230769231,
+        "n": 200
+      },
+      "typos": {
+        "accuracy": 0.855,
+        "balanced_accuracy": 0.8686609686609686,
+        "precision": 0.9491525423728814,
+        "recall": 0.8296296296296296,
+        "f1": 0.8853754940711462,
+        "false_alarm_rate": 0.09230769230769231,
+        "n": 200
+      }
+    },
+    "Logistic Regression, characters": {
+      "homoglyph": {
+        "accuracy": 0.9,
+        "balanced_accuracy": 0.894017094017094,
+        "precision": 0.9389312977099237,
+        "recall": 0.9111111111111111,
+        "f1": 0.924812030075188,
+        "false_alarm_rate": 0.12307692307692308,
+        "n": 200
+      },
+      "kz_letters": {
+        "accuracy": 0.815,
+        "balanced_accuracy": 0.8390313390313391,
+        "precision": 0.9454545454545454,
+        "recall": 0.7703703703703704,
+        "f1": 0.8489795918367347,
+        "false_alarm_rate": 0.09230769230769231,
+        "n": 200
+      },
+      "latin": {
+        "accuracy": 0.395,
+        "balanced_accuracy": 0.5438746438746439,
+        "precision": 0.8888888888888888,
+        "recall": 0.11851851851851852,
+        "f1": 0.20915032679738563,
+        "false_alarm_rate": 0.03076923076923077,
+        "n": 200
+      },
+      "spacing": {
+        "accuracy": 0.87,
+        "balanced_accuracy": 0.8678062678062679,
+        "precision": 0.9291338582677166,
+        "recall": 0.8740740740740741,
+        "f1": 0.9007633587786259,
+        "false_alarm_rate": 0.13846153846153847,
+        "n": 200
+      },
+      "leet": {
+        "accuracy": 0.895,
+        "balanced_accuracy": 0.9062678062678062,
+        "precision": 0.9672131147540983,
+        "recall": 0.8740740740740741,
+        "f1": 0.9182879377431906,
+        "false_alarm_rate": 0.06153846153846154,
+        "n": 200
+      },
+      "typos": {
+        "accuracy": 0.855,
+        "balanced_accuracy": 0.8726495726495727,
+        "precision": 0.9568965517241379,
+        "recall": 0.8222222222222222,
+        "f1": 0.8844621513944223,
+        "false_alarm_rate": 0.07692307692307693,
+        "n": 200
+      }
+    },
+    "SenimCheck": {
+      "homoglyph": {
+        "accuracy": 0.93,
+        "balanced_accuracy": 0.9122507122507122,
+        "precision": 0.935251798561151,
+        "recall": 0.9629629629629629,
+        "f1": 0.948905109489051,
+        "false_alarm_rate": 0.13846153846153847,
+        "n": 200
+      },
+      "kz_letters": {
+        "accuracy": 0.925,
+        "balanced_accuracy": 0.9085470085470086,
+        "precision": 0.9347826086956522,
+        "recall": 0.9555555555555556,
+        "f1": 0.945054945054945,
+        "false_alarm_rate": 0.13846153846153847,
+        "n": 200
+      },
+      "latin": {
+        "accuracy": 0.875,
+        "balanced_accuracy": 0.8754985754985756,
+        "precision": 0.9365079365079365,
+        "recall": 0.8740740740740741,
+        "f1": 0.9042145593869731,
+        "false_alarm_rate": 0.12307692307692308,
+        "n": 200
+      },
+      "spacing": {
+        "accuracy": 0.925,
+        "balanced_accuracy": 0.9085470085470086,
+        "precision": 0.9347826086956522,
+        "recall": 0.9555555555555556,
+        "f1": 0.945054945054945,
+        "false_alarm_rate": 0.13846153846153847,
+        "n": 200
+      },
+      "leet": {
+        "accuracy": 0.925,
+        "balanced_accuracy": 0.9085470085470086,
+        "precision": 0.9347826086956522,
+        "recall": 0.9555555555555556,
+        "f1": 0.945054945054945,
+        "false_alarm_rate": 0.13846153846153847,
+        "n": 200
+      },
+      "typos": {
+        "accuracy": 0.9,
+        "balanced_accuracy": 0.886039886039886,
+        "precision": 0.9259259259259259,
+        "recall": 0.9259259259259259,
+        "f1": 0.9259259259259259,
+        "false_alarm_rate": 0.15384615384615385,
+        "n": 200
+      }
+    }
+  },
+  "scheme": {
+    "classes": 9,
+    "cv_accuracy": 0.3479887745556595,
+    "dev_accuracy": 0.6142857142857143
+  }
+}
