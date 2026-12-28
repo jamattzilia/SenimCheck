@@ -23,6 +23,10 @@ def edit_distance(a, b):
     return prev[-1]
 
 
+def link_official(url):
+    return check_link(url)[1][0].endswith("official domains")
+
+
 def check_link(url):
     """Return (risk 0..1, reasons)."""
     try:

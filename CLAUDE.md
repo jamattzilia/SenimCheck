@@ -14,9 +14,11 @@ This file carries over the context of a Claude chat. Talk to the user in Russian
 
 - Done: data, training, evaluation, Streamlit interface, tests, README.
 - Version 3 ignores numeric dates and times (`DATE_RE` in `src/textnorm.py`), because only safe templates had dates. Details in README.md, Error analysis.
+- Version 4 adds 56 templates, a Latin copy and copies with an extra number for each template message (`with_augmentation` in `src/train.py`), and judges link-only messages by link rules alone (`src/predict.py`).
+- The Telegram test now excludes 118 messages that matched training messages.
 - The trained model is not in Git, because it was partly trained on sets without a licence. It is only in the ZIP archive.
 - Waiting for the team: about 60 real messages (12 each), names and roles, a native-speaker check of the Kazakh templates, a check of the domains in `src/links.py`.
-- To do: add real messages and retrain, then write slides, report and contribution report. No slides or report exist yet.
+- To do: real messages from the team, team names and contributions. Slides and report are kept outside this repository.
 
 The team sends messages as `мошенник | kk | текст` or `обычное | ru | текст` (`безопасно` also means safe). Convert them to `data/real_messages.tsv` (tab-separated: text, label 1 or 0, scheme empty, lang). Check that personal data is removed.
 

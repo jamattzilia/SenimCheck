@@ -57,5 +57,11 @@ ATTACKS = {"homoglyph": homoglyph, "kz_letters": kz_letters, "latin": latin,
 TRAIN_ATTACKS = ["homoglyph", "kz_letters", "latin", "spacing"]
 
 
+def add_number(text, rng):
+    """Add a request or code number, so that a number alone is not a sign of a safe bank message."""
+    number = rng.choice(["Код {}", "№ {}", "Заявка {}", "{}", "Өтінім {}", "ID {}"]).format(rng.randint(1000, 999999))
+    return f"{text}. {number}" if rng.random() < .5 else f"{number}. {text}"
+
+
 def augment(text, rng):
     return ATTACKS[rng.choice(TRAIN_ATTACKS)](text, rng)

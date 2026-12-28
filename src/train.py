@@ -17,7 +17,7 @@ from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.naive_bayes import MultinomialNB
 from sklearn.pipeline import make_pipeline, make_union
 
-from .attacks import ATTACKS, TRAIN_ATTACKS, augment
+from .attacks import ATTACKS, add_number, augment, latin
 from . import external
 from .dataset import build, holdout, real_messages
 from .textnorm import normalize
@@ -63,9 +63,10 @@ def weights(df):
 
 def with_augmentation(df):
     rng = random.Random(SEED)
-    extra = df[df.source == "synthetic"].copy()     # both classes, so a trick alone is not a scam sign
-    extra["text"] = [augment(t, rng) for t in extra.text]
-    return pd.concat([df, extra], ignore_index=True)
+    own = df[df.source == "synthetic"]              # both classes, so a trick alone is not a scam sign
+    parts = [(own, augment), (own, latin), (own[own.scheme != "otp"].sample(frac=.5, random_state=SEED), add_number)]
+    copies = [d.assign(text=[change(t, rng) for t in d.text]) for d, change in parts]
+    return pd.concat([df, *copies], ignore_index=True)
 
 
 def fit(name, df):
@@ -98,7 +99,7 @@ def main():
     ch, telegram = external.independent_test(), external.telegram_test()
     dev = holdout("dev_set.tsv")
     seen = {normalize(t) for t in df.text}
-    ch = ch[[normalize(t) not in seen for t in ch.text]].reset_index(drop=True)
+    ch, telegram = (d[[normalize(t) not in seen for t in d.text]].reset_index(drop=True) for d in (ch, telegram))
     extra = df.source.isin(list(EXTRA_WEIGHT))
     cv = StratifiedGroupKFold(5, shuffle=True, random_state=SEED)
     strata = df.lang + df.label.astype(str)

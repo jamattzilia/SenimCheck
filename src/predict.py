@@ -5,7 +5,7 @@ from pathlib import Path
 import joblib
 import numpy as np
 
-from .links import check_text
+from .links import check_text, link_official
 from .textnorm import SPACED_RE, URL_RE, ZERO_WIDTH
 
 MODEL = Path(__file__).resolve().parent.parent / "models/senimcheck.joblib"
@@ -71,6 +71,9 @@ class SenimCheck:
         p_text = float(self.text_risk([text])[0])
         links = check_text(text)
         p_link = max((x["risk"] for x in links), default=0.0)
+        if links and not re.search(r"\w", URL_RE.sub(" ", text)):
+            # Only links and no words: the text model has nothing to read, so the link rules decide
+            p_text = 0.0 if all(link_official(x["url"]) for x in links) else MEDIUM
         p = 1 - (1 - p_text) * (1 - p_link)      # either signal alone can raise the risk
         probs = self.scheme.predict_proba([text])[0]
         return {"risk": p, "text_risk": p_text, "link_risk": p_link, "level": level(p), "links": links,
