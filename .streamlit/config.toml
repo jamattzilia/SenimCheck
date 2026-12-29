@@ -3,5 +3,3 @@ base = "light"
 primaryColor = "#0b7a75"
 [browser]
 gatherUsageStats = false
-[server]
-address = "localhost"

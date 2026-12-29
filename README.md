@@ -12,10 +12,14 @@ python -m venv .venv
 pip install -r requirements.txt
 python -m src.external          # downloads public data, about 32 MB
 python -m src.train             # a few minutes, no GPU needed
-streamlit run app.py
+streamlit run app.py --server.address localhost
 ```
 
 The ZIP archive includes a trained model, the GitHub repository does not. If the model is missing or does not load, run the two `python -m` commands. Run the tests with `python -m pytest`.
+
+### Online version
+
+The app can run on Streamlit Community Cloud from this repository, with `app.py` as the main file. On the first message it downloads the public data and trains the model (`src/online.py`), so the model file does not have to be in Git. Messages typed into the online version are sent to a server, so remove personal data first.
 
 ## How it works
 

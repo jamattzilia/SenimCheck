@@ -6,14 +6,17 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from src.predict import ADVICE, SenimCheck, level
+from src.predict import ADVICE, MODEL, SenimCheck, level
 
 ROOT = Path(__file__).resolve().parent
 st.set_page_config(page_title="SenimCheck", page_icon="🛡️", layout="centered")
 
 
-@st.cache_resource
+@st.cache_resource(show_spinner="Loading the model. The first start takes about a minute.")
 def load_model():
+    if not MODEL.exists():
+        from src.online import ensure_model
+        ensure_model()
     return SenimCheck()
 
 
@@ -60,7 +63,8 @@ def show(text, language):
 
 
 st.title("SenimCheck")
-st.write("Checks messages in Kazakh, Russian and English for signs of fraud. Messages are processed on this computer and are not saved.")
+st.write("Checks messages in Kazakh, Russian and English for signs of fraud. The app does not save messages. "
+         "In the online version they are sent to a server, so remove names, numbers and codes first.")
 tab_one, tab_file, tab_model = st.tabs(["Check a message", "Check a file", "Model results"])
 
 with tab_one:

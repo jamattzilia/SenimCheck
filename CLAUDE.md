@@ -35,7 +35,7 @@ The team sends messages as `мошенник | kk | текст` or `обычно
 python -m src.external     # download public data
 python -m src.train        # train, evaluate, write reports/ and models/
 python -m pytest
-streamlit run app.py
+streamlit run app.py --server.address localhost
 ```
 
 ## Tried and rejected

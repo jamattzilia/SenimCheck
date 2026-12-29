@@ -4,3 +4,4 @@ __pycache__/
 data/external/
 data/dataset.csv
 reports/test_errors.csv
+models/
